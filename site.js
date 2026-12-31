@@ -16,6 +16,7 @@ if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.to
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link || !link.rel.split(/\s+/).includes('sponsored')) return;
+    if (link.closest('[data-es-ad-slot]')) return;
     var destination = new URL(link.href, window.location.href);
     if (!/^https?:$/.test(destination.protocol)) return;
     window.gtag('event', 'affiliate_click', {
